@@ -1,0 +1,32 @@
+.monthly-bouquets { margin: 18px 0 24px; padding: 22px 24px; border: 1px solid #eadfc9; border-radius: 20px; background: linear-gradient(135deg,#fffdf7 0%,#fff8ed 55%,#fbf2e8 100%); box-shadow: 0 8px 24px rgba(104,75,32,.06); }
+.monthly-bouquets-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:17px; }
+.monthly-bouquets-kicker { display:flex; align-items:center; gap:6px; color:#a66f32; font-size:10px; font-weight:800; letter-spacing:.12em; }
+.monthly-bouquets-heading h2 { margin:5px 0 4px; color:#463927; font-size:20px; }
+.monthly-bouquets-heading p { margin:0; color:#82745f; font-size:12px; line-height:1.5; }
+.bouquet-count { display:inline-flex; align-items:center; gap:5px; flex:0 0 auto; padding:7px 10px; border-radius:99px; background:#f7e8cf; color:#885b23; font-size:11px; font-weight:800; }
+.bouquet-month-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(118px,1fr)); gap:10px; }
+.bouquet-month { position:relative; display:flex; flex-direction:column; align-items:center; min-width:0; padding:12px 8px 11px; border:1px solid #eee5d7; border-radius:15px; background:rgba(255,255,255,.68); text-align:center; }
+.bouquet-month-current { border-color:#e4bf83; box-shadow:inset 0 0 0 1px rgba(226,184,113,.17); }
+.bouquet-month-earned { background:#fffaf0; border-color:#e9cd9b; }
+.bouquet-art-wrap { position:relative; width:74px; height:74px; }
+.bouquet-mark { width:74px; height:74px; filter:grayscale(.85); opacity:.48; transition:filter .2s,opacity .2s; }
+.bouquet-mark-earned { filter:none; opacity:1; }
+.bouquet-medal { fill:#f8f4ec; stroke:#d9d0c1; stroke-width:2; }
+.bouquet-mark-earned .bouquet-medal { fill:#fff2d7; stroke:#dcae60; }
+.bouquet-stem { fill:none; stroke:#8b9864; stroke-width:2.2; stroke-linecap:round; }
+.bouquet-leaf { fill:#a8b47a; }
+.bouquet-wrap { fill:#e9bc8b; stroke:#d79d65; stroke-width:1; stroke-linejoin:round; }
+.bouquet-ribbon { fill:#c98178; }
+.bouquet-flower-one { fill:#df8e91; }.bouquet-flower-two { fill:#e6ba69; }.bouquet-flower-three { fill:#b99ac8; }
+.bouquet-center { fill:#f8e7a8; }
+.bouquet-earned-check { position:absolute; top:0; right:-1px; display:grid; width:21px; height:21px; place-items:center; border:2px solid #fffaf0; border-radius:50%; background:#6f8955; color:white; font-size:13px; font-weight:900; }
+.bouquet-lock { position:absolute; right:-1px; bottom:2px; padding:3px; width:22px; height:22px; border:2px solid white; border-radius:50%; background:#e8e0d2; color:#918674; }
+.bouquet-month strong { max-width:100%; overflow:hidden; color:#514532; font-size:11px; text-overflow:ellipsis; text-transform:capitalize; white-space:nowrap; }
+.bouquet-month small { min-height:16px; margin-top:4px; color:#8c806c; font-size:9px; }
+.bouquet-month-earned small { color:#7a8a55; font-weight:800; }
+.bouquet-progress { width:82%; height:4px; overflow:hidden; margin-top:7px; border-radius:99px; background:#eee7dc; }
+.bouquet-progress span { display:block; height:100%; border-radius:inherit; background:linear-gradient(90deg,#dda75c,#89a169); }
+.bouquet-cta { display:flex; align-items:center; gap:8px; margin:15px auto 0; padding:9px 14px; border:0; border-radius:99px; background:#718653; color:#fff; font:inherit; font-size:11px; font-weight:800; cursor:pointer; }
+.bouquet-cta:hover { background:#5d7042; }.bouquet-cta span { font-size:16px; line-height:12px; }
+.bouquet-note { margin:12px 0 0; color:#988d7a; font-size:10px; line-height:1.5; text-align:center; }
+@media(max-width:560px) { .monthly-bouquets { padding:18px 14px; }.monthly-bouquets-heading { flex-direction:column; gap:9px; }.monthly-bouquets-heading h2 { font-size:18px; }.bouquet-count { align-self:flex-start; }.bouquet-month-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }.bouquet-month { padding:9px 4px; }.bouquet-art-wrap,.bouquet-mark { width:64px; height:64px; } }

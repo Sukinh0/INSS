@@ -10,6 +10,7 @@ import {
 } from '../lib/cozy';
 import '../cozy.css';
 import StreakGarden from './StreakGarden';
+import MonthlyBouquets from './MonthlyBouquets';
 import type { StudyStreak } from '../lib/streak';
 
 type Props = { profileId: string; profileName: string; questions: Question[]; cloudSync: boolean; streak: StudyStreak; onProgressChange: (value: CozyProgress) => void };
@@ -203,6 +204,7 @@ export default function CozyStudy({ profileId, profileName, questions, cloudSync
 
   return <div className="cozy-page">{heading}
     <StreakGarden streak={streak} compact/>
+    <MonthlyBouquets progress={progress} onStudy={startSunflower}/>
     <section className="cozy-welcome">
       <div><span className="cozy-pill"><Sparkles size={15}/> Dia leve, aprendizado real</span>
         <h2>Vamos aprender no seu tempo?</h2>
