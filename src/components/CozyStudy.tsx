@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, BookHeart, Check, ChevronRight, Heart, RotateCcw, Sparkles, Sun, Flower2 } from 'lucide-react';
-import type { Question } from '../types';
+import type { Attempt, Question } from '../types';
 import { getCloudCozy, saveCloudCozy } from '../lib/firebase';
 import { storage } from '../lib/storage';
 import {
@@ -13,10 +13,10 @@ import StreakGarden from './StreakGarden';
 import MonthlyBouquets from './MonthlyBouquets';
 import type { StudyStreak } from '../lib/streak';
 
-type Props = { profileId: string; profileName: string; questions: Question[]; cloudSync: boolean; streak: StudyStreak; onProgressChange: (value: CozyProgress) => void };
+type Props = { profileId: string; profileName: string; questions: Question[]; attempts: Attempt[]; cloudSync: boolean; streak: StudyStreak; onProgressChange: (value: CozyProgress) => void };
 type Finished = { mode: CozyKind; count: number } | null;
 
-export default function CozyStudy({ profileId, profileName, questions, cloudSync, streak, onProgressChange }: Props) {
+export default function CozyStudy({ profileId, profileName, questions, attempts, cloudSync, streak, onProgressChange }: Props) {
   const [progress, setProgress] = useState<CozyProgress>(() => sanitizeCozy(storage.cozy(profileId)));
   const [session, setSession] = useState<CozySession | null>(() => storage.cozySession(profileId));
   const [finished, setFinished] = useState<Finished>(null);
@@ -204,7 +204,7 @@ export default function CozyStudy({ profileId, profileName, questions, cloudSync
 
   return <div className="cozy-page">{heading}
     <StreakGarden streak={streak} compact/>
-    <MonthlyBouquets progress={progress} onStudy={startSunflower}/>
+    <MonthlyBouquets progress={progress} attempts={attempts} onStudy={startSunflower}/>
     <section className="cozy-welcome">
       <div><span className="cozy-pill"><Sparkles size={15}/> Dia leve, aprendizado real</span>
         <h2>Vamos aprender no seu tempo?</h2>
