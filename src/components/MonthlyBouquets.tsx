@@ -1,5 +1,6 @@
 import { Flower2, LockKeyhole, Sparkles } from 'lucide-react';
 import type { CozyProgress } from '../lib/cozy';
+import type { Attempt } from '../types';
 import { monthlyBouquets } from '../lib/monthlyBouquets';
 import '../monthly-bouquets.css';
 
@@ -16,13 +17,13 @@ function BouquetMark({ complete }: { complete: boolean }) {
   </svg>;
 }
 
-export default function MonthlyBouquets({ progress, onStudy }: { progress: CozyProgress; onStudy?: () => void }) {
-  const months = monthlyBouquets(progress);
+export default function MonthlyBouquets({ progress, attempts = [], onStudy }: { progress: CozyProgress; attempts?: Attempt[]; onStudy?: () => void }) {
+  const months = monthlyBouquets(progress, attempts);
   const current = months[0];
   const earned = months.filter(month => month.complete).length;
   return <section className="monthly-bouquets" aria-label="Insígnias mensais de buquê">
     <div className="monthly-bouquets-heading">
-      <div><span className="monthly-bouquets-kicker"><Flower2 size={15}/> COLEÇÃO DE CONQUISTAS</span><h2>Buquês do mês <span aria-hidden="true">💐</span></h2><p>Uma microaula por dia, do primeiro ao último dia do mês, faz o buquê florescer.</p></div>
+      <div><span className="monthly-bouquets-kicker"><Flower2 size={15}/> COLEÇÃO DE CONQUISTAS</span><h2>Buquês do mês <span aria-hidden="true">💐</span></h2><p>Novembro considera seus dias de estudo no histórico; nos próximos meses, vale uma microaula por dia.</p></div>
       <span className="bouquet-count"><Sparkles size={15}/>{earned} {earned === 1 ? 'buquê' : 'buquês'}</span>
     </div>
     <div className="bouquet-month-grid">
