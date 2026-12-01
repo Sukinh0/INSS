@@ -10,6 +10,7 @@ export type MonthlyBouquet = {
   studiedDays: number;
   totalDays: number;
   complete: boolean;
+  retroactive?: boolean;
 };
 
 function monthLabel(key: string) {
@@ -48,7 +49,12 @@ export function monthlyBouquets(progress: CozyProgress, attempts: Attempt[] = []
     lessonDays.get(key)!.add(date);
   }
 
-  const visibleMonths = new Set([...lessonDays.keys(), ...(historicalStudyDays.has(FIRST_BOUQUET_MONTH) ? [FIRST_BOUQUET_MONTH] : []), currentMonth]);
+  const lifetimeStudyDays = [...historicalStudyDays.values()].reduce((total, dates) => total + dates.size, 0);
+  const visibleMonths = new Set([
+    ...lessonDays.keys(),
+    ...(historicalStudyDays.has(FIRST_BOUQUET_MONTH) || lifetimeStudyDays > 30 ? [FIRST_BOUQUET_MONTH] : []),
+    currentMonth
+  ]);
   const firstMonth = [...visibleMonths].sort()[0];
   const entries: MonthlyBouquet[] = [];
   let cursor = `${firstMonth}-01`;
@@ -59,12 +65,15 @@ export function monthlyBouquets(progress: CozyProgress, attempts: Attempt[] = []
     const studiedDays = key === FIRST_BOUQUET_MONTH
       ? historicalStudyDays.get(key)?.size ?? 0
       : lessonDays.get(key)?.size ?? 0;
+    const monthClosed = key < currentMonth || (key === currentMonth && today.endsWith(`-${String(totalDays).padStart(2, '0')}`));
+    const retroactive = key === FIRST_BOUQUET_MONTH && monthClosed && lifetimeStudyDays > 30 && studiedDays < totalDays;
     entries.push({
       key,
       label: monthLabel(key),
       studiedDays,
       totalDays,
-      complete: key < currentMonth ? studiedDays === totalDays : studiedDays === totalDays && today.endsWith(`-${String(totalDays).padStart(2, '0')}`)
+      retroactive,
+      complete: monthClosed && (key === FIRST_BOUQUET_MONTH ? studiedDays === totalDays || lifetimeStudyDays > 30 : studiedDays === totalDays)
     });
     cursor = shiftDay(cursor, totalDays);
   }

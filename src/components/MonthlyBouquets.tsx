@@ -23,14 +23,14 @@ export default function MonthlyBouquets({ progress, attempts = [], onStudy }: { 
   const earned = months.filter(month => month.complete).length;
   return <section className="monthly-bouquets" aria-label="Insígnias mensais de buquê">
     <div className="monthly-bouquets-heading">
-      <div><span className="monthly-bouquets-kicker"><Flower2 size={15}/> COLEÇÃO DE CONQUISTAS</span><h2>Buquês do mês <span aria-hidden="true">💐</span></h2><p>Novembro considera seus dias de estudo no histórico; nos próximos meses, vale uma microaula por dia.</p></div>
+      <div><span className="monthly-bouquets-kicker"><Flower2 size={15}/> COLEÇÃO DE CONQUISTAS</span><h2>Buquês do mês <span aria-hidden="true">💐</span></h2><p>Novembro libera o primeiro buquê para quem tem mais de 30 dias de estudo no histórico; nos próximos meses, vale uma microaula por dia.</p></div>
       <span className="bouquet-count"><Sparkles size={15}/>{earned} {earned === 1 ? 'buquê' : 'buquês'}</span>
     </div>
     <div className="bouquet-month-grid">
       {months.map((month, index) => <article className={`bouquet-month ${month.complete ? 'bouquet-month-earned' : ''} ${index === 0 ? 'bouquet-month-current' : ''}`} key={month.key}>
         <div className="bouquet-art-wrap"><BouquetMark complete={month.complete}/>{month.complete && <span className="bouquet-earned-check" aria-label="Conquistado">✓</span>}{!month.complete && index > 0 && <LockKeyhole className="bouquet-lock" size={15}/>}</div>
         <strong>{month.label}</strong>
-        <small>{month.complete ? 'Buquê conquistado!' : `${month.studiedDays} de ${month.totalDays} dias`}</small>
+        <small>{month.retroactive ? 'Concedido pelo histórico' : month.complete ? 'Buquê conquistado!' : `${month.studiedDays} de ${month.totalDays} dias`}</small>
         {!month.complete && <div className="bouquet-progress" role="progressbar" aria-label={`Progresso de ${month.label}`} aria-valuemin={0} aria-valuemax={month.totalDays} aria-valuenow={month.studiedDays}><span style={{ width: `${Math.min(100, month.studiedDays / month.totalDays * 100)}%` }}/></div>}
       </article>)}
     </div>
